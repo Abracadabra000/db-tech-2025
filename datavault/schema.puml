@@ -6,26 +6,38 @@ skinparam class {
   BorderColor Black
 }
 
+
+hide circle
+hide methods
+hide stereotypes
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+left to right direction
+
 class dim_customer {
   +customer_key: serial PK
   +customer_name: text
+  +rowguid: uuid
 }
 
 class dim_product {
   +product_key: serial PK
   +product_name: text
   +catalog_price: float
+  +rowguid: uuid
 }
 
 class dim_product_category {
   +product_category_key: serial PK
   +product_category_name: text
+  +rowguid: uuid
 }
 
 class dim_product_category_link {
   +product_category_link_key: serial PK
   +product_key: bigint FK -> dim_product.product_key
   +product_category_key: bigint FK -> dim_product_category.product_category_key
+  +rowguid: uuid
 }
 
 class dim_date {
@@ -36,6 +48,7 @@ class dim_date {
   +hour: int
   +minute: int
   +second: int
+  +rowguid: uuid
 }
 
 class dim_deal_item {
@@ -44,6 +57,7 @@ class dim_deal_item {
   +product_key: bigint
   +quantity: int
   +total_price: float
+  +rowguid: uuid
 }
 
 class deal_fact {
@@ -51,6 +65,7 @@ class deal_fact {
   +customer_key: bigint FK -> dim_customer.customer_key
   +date_key: bigint FK -> dim_date.date_key
   +total_price: float
+  +rowguid: uuid
 }
 
 dim_product ||--o{ dim_product_category_link

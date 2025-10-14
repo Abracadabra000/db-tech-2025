@@ -1,0 +1,93 @@
+@startuml
+hide methods
+hide stereotypes
+skinparam class {
+  BackgroundColor White
+  BorderColor Black
+}
+left to right direction
+
+entity "dim_customer" as dim_customer {
+  +id: SERIAL {PK}
+  --
+  customer_key: INTEGER
+  customer_name: TEXT
+  rowguid: UUID
+}
+
+entity "dim_product" as dim_product {
+  +id: SERIAL {PK}
+  --
+  product_key: INTEGER
+  product_name: TEXT
+  rowguid: UUID
+}
+
+entity "dim_branch" as dim_branch {
+  +id: BIGSERIAL {PK}
+  --
+  branch_key: INTEGER
+  rowguid: UUID
+}
+
+entity "dim_product_category" as dim_product_category {
+  +id: SERIAL {PK}
+  --
+  product_category_key: INTEGER
+  product_category_name: TEXT
+  rowguid: UUID
+}
+
+entity "dim_product_category_link" as dim_product_category_link {
+  +id: SERIAL {PK}
+  --
+  product_category_link_key: INTEGER
+  product_key: BIGINT
+  product_category_key: BIGINT
+  rowguid: UUID
+}
+
+entity "dim_date" as dim_date {
+  +id: BIGSERIAL {PK}
+  --
+  year: INTEGER
+  month: INTEGER
+  day: INTEGER
+  hour: INTEGER
+  minute: INTEGER
+  second: INTEGER
+  rowguid: UUID
+}
+
+entity "dim_check" as dim_check {
+  +id: SERIAL {PK}
+  --
+  check_key: BIGINT
+  rowguid: UUID
+}
+
+entity "deal_fact" as deal_fact {
+  +id: SERIAL {PK}
+  --
+  check_key: BIGINT
+  customer_key: BIGINT
+  date_key: BIGINT
+  price: BIGINT
+  branch_key: BIGINT
+  quantity: BIGINT
+  product_key: BIGINT
+  rowguid: UUID
+}
+
+deal_fact::customer_key }o--|| dim_customer::id
+deal_fact::date_key }o--|| dim_date::id
+deal_fact::product_key }o--|| dim_product::id
+deal_fact::check_key }o--|| dim_check::id
+deal_fact::branch_key }o--|| dim_branch::id
+
+dim_product_category_link::product_key }o--|| dim_product::id
+dim_product_category_link::product_category_key }o--|| dim_product_category::id
+
+@enduml
+
+
