@@ -1,0 +1,50 @@
+services:
+  dm-postgres:
+    image: postgres:16
+    container_name: dm-postgres
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: datamart
+    ports:
+      - "5442:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d datamart"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  dm-flyway:
+    image: flyway/flyway:10
+    container_name: dm-flyway
+    command: -connectRetries=60 -url=jdbc:postgresql://dm-postgres:5432/datamart -user=app -password=app -locations=filesystem:/flyway/sql migrate
+    volumes:
+      - ./flyway/sql:/flyway/sql:ro
+    depends_on:
+      dm-postgres:
+        condition: service_healthy
+    restart: on-failure
+
+  dm-app:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    container_name: dm-app
+    environment:
+      DB_HOST: dm-postgres
+      DB_PORT: "5432"
+      DB_USER: app
+      DB_PASSWORD: app
+      DB_NAME: datamart
+      SEED_COUNT: 25
+    working_dir: /app
+    depends_on:
+      dm-flyway:
+        condition: service_completed_successfully
+    restart: on-failure
+
+networks:
+  default:
+    name: datamart-net
+
+

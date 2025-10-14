@@ -1,0 +1,41 @@
+@startuml
+hide methods
+hide stereotypes
+skinparam class {
+  BackgroundColor White
+  BorderColor Black
+}
+
+hide circle
+hide methods
+hide stereotypes
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+left to right direction
+
+class dim_week {
+  +id: bigserial PK
+  +week_start: date
+  +week_end: date
+  +week_number: int
+}
+
+class dim_branch {
+  +id: bigserial PK
+  +branch_id: bigint
+}
+
+class weekly_sales_fact {
+  +id: bigserial PK
+  +week_id: bigint FK -> dim_week.id
+  +branch_id: bigint FK -> dim_branch.id
+  +total_deals: int
+  +total_revenue: float
+}
+
+dim_week ||--o{ weekly_sales_fact
+dim_branch ||--o{ weekly_sales_fact
+
+@enduml
+
+
