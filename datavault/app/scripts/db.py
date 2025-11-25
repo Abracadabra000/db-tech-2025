@@ -34,3 +34,8 @@ def fetch_all(conn: psycopg.Connection, sql: str, params: tuple | None = None):
         cur.execute(sql, params)
         return cur.fetchall()
 
+
+def fetch_one(conn: psycopg.Connection, sql: str, params: tuple | None = None):
+    rows = fetch_all(conn, sql, params)
+    return rows[0] if rows else None
+

@@ -14,5 +14,5 @@ RUN pip install --no-cache-dir -r /app/requirements.txt
 
 COPY . /app
 
-CMD ["bash", "-lc", "python -m scripts.seed"]
+CMD ["bash", "-lc", "python -m scripts.transfer"]
 

@@ -25,25 +25,25 @@ services:
         condition: service_healthy
     restart: on-failure
 
-  dw_app:
+  dw_transfer:
     build:
       context: ./app
       dockerfile: Dockerfile
-    container_name: dw_app
-    environment:
-      DB_HOST: dw_postgres
-      DB_PORT: "5432"
-      DB_USER: app
-      DB_PASSWORD: app
-      DB_NAME: dw
-      SEED_COUNT: 25
-    working_dir: /app
+    container_name: dw_transfer
+    command: ["bash", "-lc", "python -m scripts.transfer"]
+    env_file:
+      - .env
     depends_on:
       dw_flyway:
         condition: service_completed_successfully
-    restart: on-failure
+    networks:
+      - default
+      - generated_db_tech_net
+    restart: unless-stopped
 
 networks:
   default:
     name: datawarehouse_net
+  generated_db_tech_net:
+    external: true
 
